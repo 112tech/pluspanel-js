@@ -1,0 +1,62 @@
+{
+  "name": "@pluspanel/api",
+  "version": "1.0.0",
+  "description": "TypeScript client for the PlusPanel public API (/api/v1)",
+  "license": "MIT",
+  "author": "2Lines Sistem SRL",
+  "homepage": "https://pluspanel.net/docs/api/clients/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/112tech/pluspanel-js.git"
+  },
+  "bugs": "https://github.com/112tech/pluspanel-js/issues",
+  "keywords": [
+    "pluspanel",
+    "hosting",
+    "api",
+    "openapi"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint . --max-warnings=0 && prettier --check .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "prepublishOnly": "pnpm run build"
+  },
+  "dependencies": {
+    "openapi-fetch": "0.17.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@vitest/coverage-v8": "5.1.0",
+    "eslint": "10.14.0",
+    "eslint-config-prettier": "10.1.8",
+    "globals": "17.14.0",
+    "prettier": "3.9.10",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.1",
+    "vitest": "5.1.0"
+  }
+}
